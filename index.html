@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>見積MVP（簡易FP）</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>見積MVP（簡易FP → 工数 → 金額）</h1>
+      <p class="small">XD見て数えるやつだけ。数値入れて計算。</p>
+      <p class="small"><a href="./help.html" target="_blank">ヘルプページ</a></p>
+
+      <form id="form" class="grid">
+        <label
+          >ページ数（EO）
+          <input type="number" id="pages" min="0" value="1" />
+        </label>
+
+        <label
+          >セクション数（EO）
+          <input type="number" id="sections" min="0" value="9" />
+        </label>
+
+        <label
+          >フォーム数（EI）
+          <input type="number" id="forms" min="0" value="1" />
+        </label>
+
+        <label
+          >フォーム項目数（EI）
+          <input type="number" id="fields" min="0" value="8" />
+        </label>
+
+        <label
+          >CPT数（ILF）
+          <input type="number" id="cpt" min="0" value="0" />
+        </label>
+
+        <label
+          >外部連携数（EIF）
+          <input type="number" id="eif" min="0" value="0" />
+        </label>
+
+        <label
+          >レスポ難易度
+          <select id="resp">
+            <option value="1.0">普通 (×1.0)</option>
+            <option value="1.1">やや複雑 (×1.1)</option>
+            <option value="1.25">複雑 (×1.25)</option>
+          </select>
+        </label>
+
+        <label
+          >アニメーション
+          <select id="anim">
+            <option value="1.0">なし (×1.0)</option>
+            <option value="1.05">軽い (×1.05)</option>
+            <option value="1.15">多い (×1.15)</option>
+            <option value="1.3">凝ってる (×1.3)</option>
+          </select>
+        </label>
+
+        <label
+          >時給（円/h）
+          <input type="number" id="rate" min="0" value="6000" />
+        </label>
+
+        <label
+          >バッファ（%）
+          <input type="number" id="buf" min="0" value="15" />
+        </label>
+
+        <div class="row">
+          <button type="submit">計算</button>
+          <button type="button" id="reset">リセット</button>
+        </div>
+      </form>
+
+      <div id="out" class="out">ここに結果</div>
+      <p class="small">
+        FP = EO + EI + ILF + EIF / 工数h = FP×1.8×補正×(1+バッファ)
+      </p>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>見積MVP ヘルプ（数え方・用語・根拠）</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 24px;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 900px;
+      }
+      h1 {
+        margin: 0 0 8px;
+      }
+      h2 {
+        margin-top: 26px;
+        border-left: 4px solid #444;
+        padding-left: 10px;
+      }
+      h3 {
+        margin-top: 18px;
+      }
+      .small {
+        color: #555;
+        font-size: 12px;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 12px;
+        margin: 10px 0;
+      }
+      code {
+        background: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      ul {
+        margin: 8px 0 8px 20px;
+      }
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>見積MVP ヘルプ</h1>
+      <p class="small">
+        このページは「数え方（入力）」「用語」「計算の根拠」を固定ルールとして残すためのメモ。
+      </p>
+
+      <div class="box">
+        <strong>この見積の思想</strong>
+        <ul>
+          <li>XDと要望から「数えられるもの」だけを入力にする</li>
+          <li>機能量を <code>簡易FP</code> に変換 → 工数（h） → 金額</li>
+          <li>係数は後で調整できる（ただしルールは固定）</li>
+        </ul>
+      </div>
+
+      <h2>1) 各入力項目の数え方（XDを見てどう入れるか）</h2>
+
+      <h3>ページ数（EO）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>URLが分かれる「画面」の数</li>
+          <li>例：LP=1 / 会社概要=1 / プライバシー=1 / サンクス=1</li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>ページごとにテンプレ・レイアウト・レスポ・確認が発生するため</li>
+        </ul>
+      </div>
+
+      <h3>セクション数（EO）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>LPを縦に分割した「帯」の数（背景色/余白で区切られる塊）</li>
+          <li>例：hero / about / job / benefits / flow / faq / cta …</li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>セクション単位でHTML構造・CSS・SP調整が必要になるため</li>
+        </ul>
+      </div>
+
+      <h3>フォーム数（EI）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>送信ボタンを持つフォームの数（応募/問い合わせなど）</li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>
+            入力UI＋送信＋エラー制御＋サンクスがセットで発生し、工数が重いため
+          </li>
+        </ul>
+      </div>
+
+      <h3>フォーム項目数（EI）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>
+            <code>input</code
+            >/<code>textarea</code>/<code>select</code>/<code>checkbox</code>等の総数
+          </li>
+          <li>例：氏名＋ふりがな=2、同意チェック=1</li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>
+            項目が増えるほどバリデーション・エラー文言・レイアウトが増えるため
+          </li>
+        </ul>
+      </div>
+
+      <h3>CPT数（ILF）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>管理画面で「投稿一覧」が増える単位（求人/社員/実績など）</li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>
+            CPTごとに登録・一覧・詳細・管理UIが必要になり、WP管理工数が増えるため
+          </li>
+        </ul>
+      </div>
+
+      <h3>外部連携数（EIF）</h3>
+      <div class="box">
+        <strong>数え方</strong>
+        <ul>
+          <li>
+            外部にデータを投げる/受ける単位（Slack通知、Sheets、採用管理、APIなど）
+          </li>
+        </ul>
+        <strong>理由</strong>
+        <ul>
+          <li>仕様差・エラー処理・テストが読みにくく、不確実性が高いため</li>
+        </ul>
+      </div>
+
+      <h3>レスポ難易度（補正）</h3>
+      <div class="box">
+        <ul>
+          <li><strong>普通</strong>：PC/SPで配置がほぼ同じ</li>
+          <li><strong>やや複雑</strong>：並び替えがある</li>
+          <li><strong>複雑</strong>：構造ごと変わる</li>
+        </ul>
+        <p class="small">CSS設計と調整工数の増加率を表す。</p>
+      </div>
+
+      <h3>アニメーション（補正）</h3>
+      <div class="box">
+        <ul>
+          <li><strong>なし</strong>：静的</li>
+          <li><strong>軽い</strong>：hover / fade 程度</li>
+          <li><strong>多い</strong>：スクロール連動などが増える</li>
+          <li><strong>凝ってる</strong>：複合・タイムライン的演出</li>
+        </ul>
+        <p class="small">JS＋微調整工数の増加率を表す。</p>
+      </div>
+
+      <h2>2) 用語（FP法をWeb制作に翻訳）</h2>
+      <div class="box">
+        <ul>
+          <li>
+            <strong>EO</strong>（External Output）：ユーザーに見える画面出力
+          </li>
+          <li>
+            <strong>EI</strong>（External Input）：外部から入力されるデータ
+          </li>
+          <li>
+            <strong>ILF</strong>（Internal Logical
+            File）：内部で管理するデータ（WPならCPT等）
+          </li>
+          <li>
+            <strong>EIF</strong>（External Interface File）：外部システム連携
+          </li>
+        </ul>
+      </div>
+
+      <h2>3) 計算の根拠（MVPルール）</h2>
+      <div class="box">
+        <p><strong>簡易FP（ポイント）</strong>をまず作る：</p>
+        <ul>
+          <li><code>EO = ページ数×2 + セクション数×1</code></li>
+          <li><code>EI = フォーム数×3 + フォーム項目数×0.5</code></li>
+          <li><code>ILF = CPT数×5</code></li>
+          <li><code>EIF = 外部連携数×5</code></li>
+          <li><code>FP合計 = EO + EI + ILF + EIF</code></li>
+        </ul>
+
+        <p><strong>工数（h）</strong>に変換：</p>
+        <ul>
+          <li><code>基本工数 = FP×1.8</code>（1FP=約1.8時間の初期値）</li>
+          <li><code>補正工数 = 基本工数×レスポ係数×アニメ係数</code></li>
+          <li><code>合計工数 = 補正工数×(1+バッファ%)</code></li>
+        </ul>
+
+        <p><strong>金額</strong>：</p>
+        <ul>
+          <li><code>見積金額 = 合計工数×時給</code></li>
+        </ul>
+
+        <p class="small">
+          ※係数は「初期値」。実績が溜まったら調整して精度を上げる。
+        </p>
+      </div>
+
+      <p class="small">
+        使い方：<strong>XD見て数える → 入力 → 結果を“根拠付き”で説明</strong
+        >。<br />
+        次の拡張：タクソノミー数、メタ項目数、一覧/詳細テンプレ数を足すとWP案件のブレが減る。
+      </p>
+
+      <p class="small">
+        （任意）同フォルダにある見積アプリへ：<a href="./index.html"
+          >index.html</a
+        >
+      </p>
+    </div>
+  </body>
+</html>
